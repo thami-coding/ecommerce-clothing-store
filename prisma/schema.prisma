@@ -1,0 +1,116 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id           String         @id @default(uuid())
+  name         String         @unique
+  description  String
+  price        Float
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  slug         String         @unique
+  image        Image?
+  cartItems    CartItem[]
+  vairiants    Variant[]
+  department   Department     @relation(fields: [departmentId], references: [id])
+  departmentId String
+  category     Category       @relation(fields: [categoryId], references: [id])
+  categoryId   String
+  WishListItem WishListItem[]
+}
+
+model Image {
+  id        String  @id @default(uuid())
+  alt       String
+  url       String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String  @unique
+}
+
+model Variant {
+  id        String  @id @default(uuid())
+  name      String
+  stock     Int
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+}
+
+model Department {
+  id       String    @id @default(uuid())
+  name     String
+  slug     String    @unique
+  products Product[]
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String
+  slug     String    @unique
+  products Product[]
+}
+
+model CartItem {
+  id        String  @id @default(uuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int     @default(0)
+  price     Float   @default(0)
+  itemTotal Float   @default(0)
+  cartId    String
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, productId])
+}
+
+model Cart {
+  id        String     @id @default(uuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id])
+  cartItems CartItem[]
+  cartTotal Float      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id       String  @id @default(uuid())
+  email    String  @unique
+  name     String?
+  password String  @default("test@test")
+  cart     Cart?
+
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  WishList  WishList[]
+}
+
+model WishList {
+  id            String         @id @default(uuid())
+  userId        String         @unique
+  user          User           @relation(fields: [userId], references: [id])
+  wishListItems WishListItem[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model WishListItem {
+  id         String    @id @default(uuid())
+  productId  String    @default(uuid())
+  product    Product   @relation(fields: [productId], references: [id])
+  WishList   WishList? @relation(fields: [wishListId], references: [id])
+  wishListId String?
+}
