@@ -1,22 +1,23 @@
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import slugify from "slugify";
+import { createCart } from "./actions";
 
 type ParamsType =
   | {
-    query?: string;
-    page?: string;
-    sort?: string;
-    price?: string;
-    category_id?: string;
-    department_id?: string;
-  }
+      query?: string;
+      page?: string;
+      sort?: string;
+      price?: string;
+      category_id?: string;
+      department_id?: string;
+    }
   | undefined;
 export const fetchPaginatedProducts = async (searchParams: ParamsType) => {
   const searchTerm = searchParams?.query || "";
   const departmentId = searchParams?.department_id || "";
   const categoryId = searchParams?.category_id || "";
-  const price = Number(searchParams?.price); //fix this very fragile
+  const price = Number(searchParams?.price); //TODO: fix this very fragile
   const currentPage = Number(searchParams?.page) || 1;
   const sort = searchParams?.sort || "asc";
   const limit = 10;
@@ -65,6 +66,7 @@ export const fetchPaginatedProducts = async (searchParams: ParamsType) => {
       },
     }),
   ]);
+
   const totalPages = Math.ceil(total / limit);
 
   return { products, totalPages };
@@ -90,34 +92,34 @@ export const fetchCategories = async () => {
 };
 
 export const fetchCart = async () => {
-  const session = await auth()
-  const userId = session?.user.id
-  if (!userId) {
-    return null
-  }
+  const session = await auth();
+  const userId = session?.user?.id;
+
+  if (!userId) return null;
+
   const cart = await prisma.cart.findUnique({
     where: { userId },
     include: { cartItems: {} },
   });
 
   if (!cart) {
-    return null;
+    const { cartTotal, id } = await createCart(userId);
+    return { cartItems: [], cartTotal, userId, cartId: id };
   }
+
   const { cartItems, cartTotal, id } = cart;
-  return { cartItems, userId, cartTotal, cartId: id };
+  return { cartItems, cartTotal, userId, cartId: id };
 };
 
 export const fetchDetailedCart = async () => {
   const session = await auth();
   const userId = session?.user.id;
-  if (!userId) {
-    return null;
-  }
+  if (!userId) return null;
+
   const cart = await prisma.cart.findUnique({ where: { userId } });
 
-  if (!cart) {
-    return;
-  }
+  if (!cart) return null;
+
   const detailedCart = await prisma.cartItem.findMany({
     where: { cartId: cart.id },
     include: { product: { include: { image: true } } },
@@ -127,11 +129,13 @@ export const fetchDetailedCart = async () => {
 };
 
 export const fetchWishList = async () => {
-  const session = await auth()
-  const userId = session?.user.id
+  const session = await auth();
+  const userId = session?.user?.id;
+
   if (!userId) {
-    return null
+    return null;
   }
+
   const wishList = await prisma.wishList.findUnique({
     where: { userId },
     include: { wishListItems: {} },
@@ -140,8 +144,8 @@ export const fetchWishList = async () => {
   if (!wishList) {
     return null;
   }
-  const { wishListItems, id:whishListId } = wishList;
-  return {  wishListItems, whishListId};
+  const { wishListItems, id: whishListId } = wishList;
+  return { wishListItems, whishListId };
 };
 export const fetchDetailedWishList = async () => {
   const session = await auth();
@@ -154,6 +158,7 @@ export const fetchDetailedWishList = async () => {
   if (!wishList) {
     return;
   }
+
   const { id } = wishList;
   const detailedWishList = await prisma.wishListItem.findMany({
     where: { wishListId: id },

@@ -18,7 +18,6 @@ export default function RootLayout({
 
   const wishListPromise = fetchWishList()
   const cartPromise = fetchCart();
-  console.log("ROOOT LAYOUT------------------------------------------");
   
   return (
     <html lang="en">

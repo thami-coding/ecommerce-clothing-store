@@ -1,6 +1,0 @@
--- AlterTable
-ALTER TABLE "Cart" ALTER COLUMN "cartTotal" SET DEFAULT 0;
-
--- AlterTable
-ALTER TABLE "CartItem" ALTER COLUMN "price" SET DEFAULT 0,
-ALTER COLUMN "itemTotal" SET DEFAULT 0;

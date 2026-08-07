@@ -8,7 +8,6 @@ import SubmitCart from "./submit-cart";
 
 export default function AddCartButton({ product }: { product: Product }) {
  const { cart } = useCart();
-
  const { price, id } = product
  const newIetm = { cartId: cart?.cartId, itemTotal: price, price, productId: id, quantity: 1 }
  const AddToCart = addToCartAction.bind(null, newIetm);

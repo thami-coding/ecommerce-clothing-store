@@ -23,6 +23,7 @@ export const generatePagination = (currentPage: number, totalPages: number) => {
     totalPages,
   ];
 };
+
 export const calculateCartTotal = (cart:DetailedItem[]) => {
   let total = 0;
   cart.forEach((item) => {

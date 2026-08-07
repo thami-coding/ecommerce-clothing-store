@@ -1,4 +1,6 @@
-import { PrismaClient, Prisma } from "../app/generated/prisma";
+import { PrismaClient, Prisma } from "../app/generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+
 import {
   accessories,
   accessoriesImages,
@@ -23,8 +25,16 @@ import {
   womenPants,
   womenPantsImages,
   womenShirtsImages,
+  womenAccesoriesImages,
 } from "@/app/lib/placeholder-data";
-const prisma = new PrismaClient();
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+});
+
+const prisma = new PrismaClient({
+  adapter,
+});
 
 const departmentData: Prisma.DepartmentCreateInput[] = [
   {
@@ -47,26 +57,32 @@ const departmentData: Prisma.DepartmentCreateInput[] = [
 
 const categoryData: Prisma.CategoryCreateInput[] = [
   {
+    id:"819e29e3-c84e-41c6-830b-c9793ffbeb6a",
     name: "Accessories",
     slug: "accessories",
   },
   {
+    id:"37b4ec38-b36e-4d13-8997-5988190ed822",
     name: "Hoodies & Jackets",
     slug: "hoodies-jackets",
   },
   {
+    id:"79fab7e9-93bb-47fc-9731-51deed6e90d2",
     name: "Jeans & Pants",
     slug: "jeans-pants",
   },
   {
+    id:"835dbb20-b412-42de-826a-f82f015728fd",
     name: "Shirts",
     slug: "shirts",
   },
   {
+    id:"8ae06c2e-5a15-47dc-92ee-319f0ef15067",
     name: "T-shirts",
     slug: "t-shirts",
   },
   {
+    id:"d10b2070-914a-4d58-bbd0-6bd363265557",
     name: "Sneakers",
     slug: "sneakers",
   },
@@ -105,27 +121,28 @@ async function seedProducts() {
 
 async function seedImages() {
   const images = [
+    tshirtImages,
     accessoriesImages,
     jacketImages,
     jeansPantImages,
     shirtImages,
     sneakerImages,
     sneakerWomenImages,
-    tshirtImages,
     womenJacketsImages,
     womenPantsImages,
     womenShirtsImages,
+    tshirtWomenImages,
+    womenAccesoriesImages
   ];
 
-
-  await prisma.image.createMany({ data: tshirtImages});
+  await prisma.image.createMany({ data: womenAccesoriesImages });
 }
 
 async function main() {
-  // await seedProducts();
-  await seedImages();
   // await seedDepartment()
   // await seedCategory();
+  // await seedProducts();
+  await seedImages();
 }
 
 main();

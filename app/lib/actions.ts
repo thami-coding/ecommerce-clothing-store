@@ -12,19 +12,19 @@ import { fetchCart } from "./data";
 
 
 export const createCart = async (userId: string) => {
-  await prisma.cart.create({
+ const cart = await prisma.cart.create({
     data: { userId }
   })
-  const cart = await fetchCart();
-  return cart;
+
+  return cart
 }
 
 export const createWishListAction = async () => {
   const session = await auth();
-  const userId = session?.user.id;
-  if (!userId) {
-    return redirect("/login")
-  }
+  const userId = session?.user?.id;
+  
+  if (!userId) return redirect("/login")
+  
   const wishList = await prisma.wishList.create({ data: { userId } })
   return wishList;
 }
@@ -33,14 +33,15 @@ export const addToWishListAction = async (productId: string, wishList: WishListI
   const session = await auth();
   const userId = session?.user.id;
   let wishListId = wishList?.whishListId
+
   if (!userId) {
     redirect("/login")
   }
-  if (!wishListId) {
-    console.log("Silly silly boy");
 
+  if (!wishListId) {
     wishListId = (await createWishListAction()).id
   }
+
   const wishListItemSchema = z.object({
     productId: z.uuidv4(),
     wishListId: z.uuidv4()
@@ -114,6 +115,10 @@ export const addToCartAction = async (cartItem: CartItem) => {
 
   if (!validatedFields.success) {
     //return errors here
+    console.log(cartItem);
+    
+    console.log(validatedFields.error);
+    
     return
   }
   const data = validatedFields.data;
