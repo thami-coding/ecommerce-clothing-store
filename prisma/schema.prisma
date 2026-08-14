@@ -10,6 +10,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+ 
 }
 
 model Product {
@@ -67,6 +68,7 @@ model CartItem {
   quantity  Int     @default(0)
   price     Float   @default(0)
   itemTotal Float   @default(0)
+  size      String  @default("")
   cartId    String
   cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
 
@@ -85,11 +87,16 @@ model Cart {
 }
 
 model User {
-  id       String  @id @default(uuid())
-  email    String  @unique
-  name     String?
-  password String  @default("test@test")
-  cart     Cart?
+  id         String  @id @default(uuid())
+  email      String  @unique
+  name       String?
+  password   String  @default("test@test")
+  cart       Cart?
+  street     String?
+  suburb     String?
+  city       String?
+  postalCode String?
+  phone      String?
 
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt

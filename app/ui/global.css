@@ -1,17 +1,9 @@
 @import 'tailwindcss';
 
+
 @theme {
-  /* 1. Define the animation utility name */
-  --animate-shimmer: shimmer 2s linear infinite;
+ --color-void: #0A0A0A;
+ --color-paper: #FAFAF8;
 
-  /* 2. Define the keyframes (movement) */
-  @keyframes shimmer {
-    0% {
-      transform: translateX(-100%);
-    }
-
-    100% {
-      transform: translateX(100%);
-    }
-  }
+ --font-serif: var(--font-fraunces), serif;
 }

@@ -21,7 +21,7 @@ export default function RootLayout({
   
   return (
     <html lang="en">
-      <body className={`${roboto.className} antialiased  bg-[#c4c4c42f]`}>
+      <body className={`${roboto.className} antialiased bg-[#c4c4c42f]`}>
         <CartProvider cartPromise={cartPromise} wishListPromise={wishListPromise}>
           {children}
         </CartProvider>

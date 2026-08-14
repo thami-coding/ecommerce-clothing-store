@@ -8,56 +8,59 @@ import { auth, signIn, signOut } from "@/auth";
 import prisma from "@/lib/prisma";
 import bcrypt, { genSalt } from "bcrypt";
 import { redirect } from "next/navigation";
-import { fetchCart } from "./data";
-
 
 export const createCart = async (userId: string) => {
- const cart = await prisma.cart.create({
-    data: { userId }
-  })
+  const cart = await prisma.cart.create({
+    data: { userId },
+  });
 
-  return cart
-}
+  return cart;
+};
 
 export const createWishListAction = async () => {
   const session = await auth();
   const userId = session?.user?.id;
-  
-  if (!userId) return redirect("/login")
-  
-  const wishList = await prisma.wishList.create({ data: { userId } })
-  return wishList;
-}
 
-export const addToWishListAction = async (productId: string, wishList: WishListItems) => {
+  if (!userId) return redirect("/login");
+
+  const wishList = await prisma.wishList.create({ data: { userId } });
+  return wishList;
+};
+
+export const addToWishListAction = async (
+  productId: string,
+  wishList: WishListItems,
+) => {
   const session = await auth();
   const userId = session?.user.id;
-  let wishListId = wishList?.whishListId
+  let wishListId = wishList?.whishListId;
 
   if (!userId) {
-    redirect("/login")
+    redirect("/login");
   }
 
   if (!wishListId) {
-    wishListId = (await createWishListAction()).id
+    wishListId = (await createWishListAction()).id;
   }
 
   const wishListItemSchema = z.object({
     productId: z.uuidv4(),
-    wishListId: z.uuidv4()
-  })
+    wishListId: z.uuidv4(),
+  });
 
   const validatedFields = wishListItemSchema.safeParse({
     productId,
-    wishListId
-  })
+    wishListId,
+  });
 
   if (!validatedFields.success) {
-    throw new Error("failes to add to wishlit")
+    throw new Error("failes to add to wishlit");
   }
   const data = validatedFields.data;
+
   await prisma.wishListItem.create({ data });
-}
+  revalidatePath("/products/[id]");
+};
 
 export const updateCartItem = async (data: {
   productId: string;
@@ -96,7 +99,7 @@ export const addToCartAction = async (cartItem: CartItem) => {
   const userId = session?.user.id;
 
   if (!userId) {
-    redirect('/login');
+    redirect("/login");
   }
 
   const cartItemSchema = z.object({
@@ -106,20 +109,17 @@ export const addToCartAction = async (cartItem: CartItem) => {
       .number()
       .gt(0, { error: "Please enter an amount greater tan 0." }),
     price: z.number(),
+    size: z.string(),
     quantity: z.number(),
   });
 
   const validatedFields = cartItemSchema.safeParse({
-    ...cartItem
+    ...cartItem,
   });
 
   if (!validatedFields.success) {
     //return errors here
-    console.log(cartItem);
-    
-    console.log(validatedFields.error);
-    
-    return
+    return;
   }
   const data = validatedFields.data;
   await prisma.cartItem.create({ data });
@@ -127,14 +127,56 @@ export const addToCartAction = async (cartItem: CartItem) => {
 };
 
 export const removeCartItem = async (id: string) => {
-  await prisma.cartItem.delete({ where: { id } })
+  await prisma.cartItem.delete({ where: { id } });
   revalidatePath("/cart");
-}
+};
 
+const ProfileSchema = z.object({
+  name: z.string(),
+  phone: z.string(),
+  street: z.string(),
+  suburb:z.string(),
+  city: z.string(),
+  postalCode: z.string(),
+});
+
+type ProfileState = {
+  errors?: {
+    name?: string[];
+    phone?: string[];
+    street?: string[];
+    city?: string[];
+    postalCode?: string[];
+  };
+};
+export const updateProfileAction = async (
+  prevState: any,
+  formData: FormData,
+): Promise<ProfileState> => {
+  const session = await auth();
+  const userId = session?.user?.id;
+
+  const parsed = ProfileSchema.safeParse({
+    name: formData.get("name"),
+    phone: formData.get("phone"),
+    street: formData.get("street"),
+    suburb: formData.get("suburb"),
+    city: formData.get("city"),
+    postalCode: formData.get("postalCode"),
+  });
+
+  if (!parsed.success) {
+    return { errors: parsed?.error.flatten().fieldErrors };
+  }
+
+  const data = parsed!.data;
+  await prisma.user.update({ where: { id: userId }, data });
+  return { errors: {} };
+};
 
 export const authenticate = async (
   prevState: string | undefined,
-  formData: FormData
+  formData: FormData,
 ) => {
   const isRegister = formData.has("register");
   if (isRegister) {

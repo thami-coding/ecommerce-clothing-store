@@ -6,9 +6,9 @@ import Image from "next/image";
 import React, { useState } from "react";
 type ImageType =
   | {
-    alt?: string;
-    url?: string;
-  }
+      alt?: string;
+      url?: string;
+    }
   | undefined;
 export default function ProductImage({ image }: { image: ImageType }) {
   const [index, setIndex] = useState(0);
@@ -25,7 +25,7 @@ export default function ProductImage({ image }: { image: ImageType }) {
               "rounded-md overflow-hidden w-20 h-17 mr-7 relative cursor-pointer mt-3",
               {
                 "border border-black ": i === index,
-              }
+              },
             )}
           >
             {i !== index && (

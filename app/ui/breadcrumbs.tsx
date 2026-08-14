@@ -8,13 +8,20 @@ import React, { useState } from "react";
 export default function Breadcrumbs() {
   const [index, setIndex] = useState(0);
   const steps = ["cart", "checkout", "payment"];
-  const pathname = usePathname().slice(1)
-
+  const pathname = usePathname().slice(1);
 
   return (
     // remove onClick with setIndex its just so we can compile on vercel
-    <div className="flex bg-black items-center py-1" onClick={() => setIndex(1)}>
-      <Link href="/" className="text-white ml-30 mr-70 text-md font-bold text-[1.2rem]">Threaded</Link>
+    <div
+      className="flex bg-black items-center py-1"
+      onClick={() => setIndex(1)}
+    >
+      <Link
+        href="/"
+        className="text-white ml-30 mr-70 text-md font-bold text-[1.2rem]"
+      >
+        Threaded
+      </Link>
       <div className="flex">
         {steps.map((step, i) => {
           const isActiveStep = step.toLocaleLowerCase() === pathname;
@@ -23,7 +30,7 @@ export default function Breadcrumbs() {
               <div
                 className={clsx(
                   " rounded-full w-7 h-7 text-sm bg-[#313131] flex items-center justify-center mr-1.5 text-[#a5a5a5]",
-                  { "text-black bg-[#a5a5a5]": isActiveStep }
+                  { "text-black bg-[#a5a5a5]": isActiveStep },
                 )}
               >
                 {i + 1}
@@ -31,7 +38,7 @@ export default function Breadcrumbs() {
               <p
                 className={clsx(
                   "text-[#838383] uppercase text-xs",
-                  isActiveStep && "text-green-600"
+                  isActiveStep && "text-green-600",
                 )}
               >
                 {step}

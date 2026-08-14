@@ -5,9 +5,12 @@ import { auth } from "@/auth";
 import SearchInput from "./search-input";
 import Cart from "./cart/cart";
 
+
+
 export default async function Navbar() {
   const session = await auth();
   const user = session?.user;
+  console.log(user);
 
   return (
     <nav className="flex justify-center bg-black text-white pb-6 pt-8 relative">

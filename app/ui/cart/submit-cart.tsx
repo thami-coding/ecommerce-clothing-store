@@ -5,13 +5,19 @@ import clsx from "clsx";
 import { Ellipsis, ShoppingCart } from "lucide-react";
 import { useFormStatus } from "react-dom";
 
-export default function SubmitCart({ productId }: { productId: string }) {
+export default function SubmitCart({
+  productId,
+  size,
+}: {
+  productId: string;
+  size: string | null;
+}) {
   const { cart } = useCart();
   const { pending } = useFormStatus();
   const isProductInCart =
     cart?.cartItems.find((item) => item.productId === productId) !== undefined;
   const buttonText = isProductInCart ? "in cart" : "add to cart";
-  const disabled = isProductInCart || pending;
+  const disabled = isProductInCart || pending || size === null;
 
   return (
     <button

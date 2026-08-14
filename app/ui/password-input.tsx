@@ -1,6 +1,3 @@
-// supabase: sainttsquared@gmail.com
-// 0Hwq2YQ2vdxRWOiV
-
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 
@@ -35,7 +32,7 @@ export default function PasswordInput() {
         className="absolute inset-y-11 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700 cursor-pointer"
         aria-label={showPassword ? "Hide password" : "Show password"}
       >
-        {showPassword ? <Eye /> :  <EyeOff />}
+        {showPassword ? <Eye /> : <EyeOff />}
       </button>
     </div>
   );

@@ -91,6 +91,19 @@ export const fetchCategories = async () => {
   return categories;
 };
 
+export const fetchUser = async () => {
+  const session = await auth();
+  const userId = session?.user?.id;
+
+  if (!userId) return null;
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    omit: { password: true },
+  });
+
+  return user;
+};
+
 export const fetchCart = async () => {
   const session = await auth();
   const userId = session?.user?.id;

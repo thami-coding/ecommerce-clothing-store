@@ -33,7 +33,7 @@ export default function Filter({
         push("/products");
         return;
       }
-      push(`/?category_id=${category_id}`);
+      push(`/products?category_id=${category_id}`);
       return;
     }
 
@@ -58,14 +58,14 @@ export default function Filter({
     <button
       onClick={handleClick}
       className={clsx(
-        "flex justify-start items-center w-60 gap-x-1.5 cursor-pointer",
-        isSelected && "font-bold"
+        "flex justify-start items-center w-56 gap-x-1.5 cursor-pointer",
+        isSelected && "font-bold",
       )}
     >
       <span
         className={clsx(
           "flex justify-center items-center h-4 w-4 bg-black  border border-black text-white rounded-full cursor-pointer",
-          !isSelected && "bg-white"
+          !isSelected && "bg-white",
         )}
       >
         {isSelected && <Check size={17} />}

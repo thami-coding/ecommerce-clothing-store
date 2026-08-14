@@ -25,6 +25,7 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-toastify": "^11.1.0",
+    "recharts": "^3.10.1",
     "slugify": "^1.6.9",
     "use-debounce": "^10.1.1",
     "zod": "^4.4.3"

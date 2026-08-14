@@ -12,26 +12,27 @@ declare module "next-auth" {
   interface Session {
     user: {
       /** The user's postal address. */
-      id: string,
-      cartId: string
+      id: string;
+      cartId: string;
       /**
        * By default, TypeScript merges new interface properties and overwrites existing ones.
        * In this case, the default session user properties will be overwritten,
        * with the new ones defined above. To keep the default session user properties,
        * you need to add them back into the newly declared interface.
        */
-    } & DefaultSession["user"]
+    } & DefaultSession["user"];
   }
 }
+
 export async function getUser(email: string | null) {
   if (!email) {
     return null;
   }
+
   try {
     const user = await prisma.user.findUnique({ where: { email } });
     return user;
   } catch (error) {
-    console.error("Failed to fetch user:", error);
     throw new Error("Failed to fetch user.");
   }
 }
@@ -54,26 +55,28 @@ export const { auth, signIn, signOut } = NextAuth({
           if (!user) return null;
           const passwordsMatch = await bcrypt.compare(password, user.password);
           if (passwordsMatch) {
-
             return user;
           }
         }
         return null;
       },
-      
-
     }),
   ],
+  session: {
+    strategy: "jwt",
+    maxAge: 60 * 60,
+    updateAge: 5 * 60,
+  },
   callbacks: {
     jwt({ token, user }) {
-      if (user) { // User is available during sign-in
-        token.id = user?.id
+      if (user) {
+        token.id = user?.id;
       }
-      return token
+      return token;
     },
     session({ session, token }) {
       session.user.id = token.id as string;
-      return session
+      return session;
     },
   },
 });

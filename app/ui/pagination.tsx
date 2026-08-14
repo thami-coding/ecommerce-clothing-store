@@ -63,16 +63,16 @@ function PaginationArrow({
   isDisabled?: boolean;
 }) {
   const className = clsx(
-    "flex h-10 w-10 items-center justify-center rounded-md border",
+    "flex h-10 w-10 items-center justify-center rounded-md border px-6",
     {
       "pointer-events-none text-gray-300": isDisabled,
       "hover:bg-gray-100": !isDisabled,
       "mr-2 md:mr-4": direction === "left",
       "ml-2 md:ml-4": direction === "right",
-    }
+    },
   );
 
-  const icon = direction === "left" ? <ChevronLeft /> : <ChevronRight />;
+  const icon = direction === "left" ? "Prev" : "Next";
 
   return isDisabled ? (
     <div></div>
@@ -102,7 +102,7 @@ function PaginationNumber({
       "z-10 bg-gray-900 border-gray-600 text-white": isActive,
       "hover:bg-gray-100": !isActive && position !== "middle",
       "text-gray-400": position === "middle",
-    }
+    },
   );
 
   return isActive || position === "middle" ? (

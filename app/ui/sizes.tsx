@@ -4,15 +4,14 @@ import clsx from "clsx";
 
 export default function Sizes() {
   const [index, setIndex] = useState(0);
-  
+
   const sizes = ["S", "M", "L", "XL"];
   const handleClick = (
     event: React.MouseEvent<HTMLButtonElement>,
-    index: number
+    index: number,
   ) => {
-    
     event.stopPropagation();
-    event.preventDefault()
+    event.preventDefault();
     setIndex(index);
   };
 
@@ -26,7 +25,7 @@ export default function Sizes() {
             onClick={(event) => handleClick(event, i)}
             className={clsx(
               "text-white bg-black rounded-md px-2 cursor-pointer",
-              { "bg-zinc-600": index === i }
+              { "bg-zinc-600": index === i },
             )}
           >
             {size}

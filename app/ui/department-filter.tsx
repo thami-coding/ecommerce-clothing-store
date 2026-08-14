@@ -37,13 +37,13 @@ export default function DepartmenFilter({
       onClick={handleClick}
       className={clsx(
         "flex justify-start items-center w-60 gap-x-1.5 cursor-pointer",
-        isCheck && "font-bold"
+        isCheck && "font-bold",
       )}
     >
       <span
         className={clsx(
           "flex justify-center items-center h-4 w-4 bg-black  border border-black text-white rounded-full cursor-pointer",
-          !isCheck && "bg-white"
+          !isCheck && "bg-white",
         )}
       >
         {isCheck && <Check size={17} />}

@@ -1,10 +1,16 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Category, Department } from "../generated/prisma";
+import { Category, Department } from "../generated/prisma/client";
 import Filter from "./filter";
 import { useEffect, useState } from "react";
 
-export default function Filters({categories, departments }: { categories: Category[], departments: Department[] }) {
+export default function Filters({
+  categories,
+  departments,
+}: {
+  categories: Category[];
+  departments: Department[];
+}) {
   const [price, setPrice] = useState(5000);
   const [departmentIndex, setDepartmentIndex] = useState(0);
   const [categoryIndex, setCategoryIndex] = useState(0);
@@ -30,6 +36,7 @@ export default function Filters({categories, departments }: { categories: Catego
   const handleChange = (price: string) => {
     setPrice(Number(price));
   };
+
   const handleMouseUp = () => {
     changePriceInUrl(price.toString());
   };
@@ -44,7 +51,7 @@ export default function Filters({categories, departments }: { categories: Catego
   }, [searchParams]);
 
   return (
-    <div className=" px-4 pb-4 border border-black/20 fixed ml-1">
+    <div className="px-4 pb-4 border border-black/20 fixed ml-1">
       <div>
         <h2 className="font-semibold mt-4 mb-1 text-[#312f2fd8]">
           Departments:

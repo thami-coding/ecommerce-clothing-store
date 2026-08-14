@@ -1,4 +1,5 @@
 "use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { playfair_display } from "../fonts";
@@ -12,12 +13,13 @@ import { Ellipsis } from "lucide-react";
 export default function LoginSignup() {
   const [errorMessage, formAction, isPending] = useActionState(
     authenticate,
-    undefined
+    undefined,
   );
   const [isSignup, setIsSignup] = useState(false);
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/cart";
+  const callbackUrl = searchParams.get("callbackUrl") || "/products";
   const text = isSignup ? "register" : "login";
+
   return (
     <div className="rounded-2xl overflow-hidden w-5xl shadow-2xl">
       <div className="flex w-full bg-white ">
@@ -54,7 +56,7 @@ export default function LoginSignup() {
             </p>
           </div>
           <form
-            className="mr-auto ml-auto px-13 max-w-[25rem]  w-full "
+            className="mr-auto ml-auto px-13 max-w-100  w-full "
             action={formAction}
           >
             <div className="grid gap-y-4">
@@ -67,7 +69,7 @@ export default function LoginSignup() {
                     Name
                   </label>
                   <input
-                  required
+                    required
                     className="border rounded-md py-1.5 pl-3 text-gray-700  focus:border-black focus:outline focus:outline-black mt-1"
                     type="name"
                     name="name"
@@ -84,7 +86,7 @@ export default function LoginSignup() {
                   Email
                 </label>
                 <input
-                required
+                  required
                   className="border rounded-md py-1.5 pl-3 text-gray-700  focus:border-black focus:outline focus:outline-black mt-1"
                   type="email"
                   name="email"
@@ -106,12 +108,14 @@ export default function LoginSignup() {
               aria-disabled={isPending}
               className={clsx(
                 "block bg-black w-full text-white p-2 rounded-md mt-5 tracking-wider cursor-pointer transition-all duration-200",
-                isPending && "bg-gray-400"
+                isPending && "bg-gray-400",
               )}
             >
-              {isPending
-                ? <Ellipsis className="animate-ping ml-auto mr-auto" />
-                : text.slice(0, 1).toUpperCase() + text.slice(1)}
+              {isPending ? (
+                <Ellipsis className="animate-ping ml-auto mr-auto" />
+              ) : (
+                text.slice(0, 1).toUpperCase() + text.slice(1)
+              )}
             </button>
             {!isSignup && (
               <Link
